@@ -1,0 +1,29 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gemini:
+    name: gemini extensions validate (0.74.0)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Validate the extension
+        run: npx --yes @google/gemini-cli@0.74.0 extensions validate . 2>&1 | tee validate.log
+      - name: Fail on validation warnings
+        run: |
+          grep -q 'has been successfully validated' validate.log
+          ! grep -q 'Validation warnings' validate.log
