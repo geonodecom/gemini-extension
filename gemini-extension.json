@@ -1,0 +1,23 @@
+{
+  "name": "geonode",
+  "version": "1.0.0",
+  "description": "Web search and content collection for Gemini CLI. Extract pages, discover URLs, crawl sites and run batches through the hosted Geonode MCP server.",
+  "mcpServers": {
+    "geonode": {
+      "type": "http",
+      "url": "https://mcp.geonode.com/mcp",
+      "headers": {
+        "X-Api-Key": "${GEONODE_API_KEY}"
+      },
+      "timeout": 120000
+    }
+  },
+  "settings": [
+    {
+      "name": "Geonode API key",
+      "description": "Your Geonode API key from https://app.geonode.com. Stored in the system keychain.",
+      "envVar": "GEONODE_API_KEY",
+      "sensitive": true
+    }
+  ]
+}
